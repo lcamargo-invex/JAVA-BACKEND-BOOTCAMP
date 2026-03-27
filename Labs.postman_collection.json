@@ -1,0 +1,109 @@
+{
+	"info": {
+		"_postman_id": "47fe499a-0a00-49aa-a6e9-96d429575e13",
+		"name": "Labs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "53465628",
+		"_collection_link": "https://lcamargo-invex-9431193.postman.co/workspace/lcamargo-invex's-Workspace~aedbb1a9-dcea-4100-8c89-1b9065c3d67b/collection/53465628-47fe499a-0a00-49aa-a6e9-96d429575e13?action=share&source=collection_link&creator=53465628"
+	},
+	"item": [
+		{
+			"name": "Listar todos los todos",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status is 200', () => pm.response.to.have.status(200));\r",
+							"\r",
+							"pm.test('Response is array', () => {\r",
+							"    pm.expect(pm.response.json()).to.be.an('array');\r",
+							"});\r",
+							"\r",
+							"pm.test('Array has items', () => {\r",
+							"    pm.expect(pm.response.json().length).to.be.greaterThan(0);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/todos",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"todos"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Obtener todo por ID",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test('Status is 200', () => pm.response.to.have.status(200));\r",
+							"\r",
+							"pm.test('Response is array', () => {\r",
+							"    pm.expect(pm.response.json()).to.be.an('array');\r",
+							"});\r",
+							"\r",
+							"pm.test('Array has items', () => {\r",
+							"    pm.expect(pm.response.json().length).to.be.greaterThan(0);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/todos?id=1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"todos"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "{{baseUrl}}/todos/99999",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/todos/99999",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"todos",
+						"99999"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
